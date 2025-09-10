@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بلد التعمير - محافظة الجيزة</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Leaflet CSS (الخريطة) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Font Awesome + Google Font -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <img src="images/logo-giza.png" alt="شعار الجيزة" class="logo">
+        <div>
+          <h1>بلد التعمير - محافظة الجيزة</h1>
+          <p class="muted">دليل تفاعلي للمشروعات والمبادرات</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h2>إنجازات محافظة الجيزة</h2>
+          <p class="muted">اختر قطاع لعرض المشاريع أو ابحث مباشرة</p>
+          <div class="quick-stats" style="margin-top:12px;">
+            <div class="stat"><div class="stat-num" id="num-projects">0</div><div class="stat-label">مشروع / مبادرة</div></div>
+            <div class="stat"><div class="stat-num" id="num-completed">0</div><div class="stat-label">منجزة</div></div>
+            <div class="stat"><div class="stat-num" id="num-ongoing">0</div><div class="stat-label">جارية</div></div>
+          </div>
+        </div>
+        <div class="hero-media"><img src="images/giza-bridge.jpg" alt="الجيزة"></div>
+      </div>
+    </section>
+
+    <!-- أقسام / قطاعات -->
+    <section id="sectors" class="section">
+      <h3>المشروعات حسب القطاع</h3>
+      <!-- لاحظ id موحد هنا: sector-buttons -->
+      <div id="sector-buttons" class="categories">
+        <button class="cat-btn active" data-sector="health">🏥 الصحة</button>
+        <button class="cat-btn" data-sector="housing">🏗️ الإسكان</button>
+        <button class="cat-btn" data-sector="roads">🚧 الطرق</button>
+        <button class="cat-btn" data-sector="education">🎓 التعليم</button>
+        <button class="cat-btn" data-sector="environment">🌳 البيئة</button>
+      </div>
+
+      <div id="sector-list" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- قوائم الحالة -->
+    <section id="completed" class="section">
+      <br>
+      <h3>المشروعات المُنجزة</h3>
+      <br>
+      <div id="completed-list" class="grid"></div>
+    </section>
+
+    <section id="ongoing" class="section">
+      <br>
+      <h3>المشروعات الجارية</h3>
+      <br>
+      <div id="ongoing-list" class="grid"></div>
+    </section>
+
+    <section id="initiatives" class="section">
+      <br>
+      <h3>المبادرات</h3>
+      <br>
+      <div id="initiatives-list" class="grid"></div>
+    </section>
+
+    <!-- خريطة -->
+    <section id="map" class="section">
+      <h3>الخريطة</h3>
+      <div id="mapView"></div>
+    </section>
+
+    <!-- Timeline -->
+<section id="timeline-section" class="section dark">
+  <h3>الخط الزمني للمشاريع</h3>
+  <div id="timeline" class="timeline"></div>
+  <div id="timeline-projects" class="grid"></div>
+</section>
+
+
+    <!-- إحصائيات وفيديو -->
+<section id="stats" class="section">
+  <h3>إحصائيات الإنجازات</h3>
+  <div class="stats-container">
+    <div class="stat-card">
+      <h3 id="stat-completed">0</h3>
+      <p>مشروع مُنجز</p>
+    </div>
+    <div class="stat-card">
+      <h3 id="stat-ongoing">0</h3>
+      <p>مشروع جاري</p>
+    </div>
+    <div class="stat-card">
+      <h3 id="stat-initiatives">0</h3>
+      <p>مبادرة</p>
+    </div>
+  </div>
+</section>
+    <section class="section"></section>
+        <div class="card videos-card">
+          <h4>فيديوهات مختارة</h4>
+          <div class="videos">
+            <iframe src="https://www.youtube.com/embed/9lrq2VvcvYA" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/r-qeP51pOms" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+      <ul id="statList" style="color:var(--muted); margin-top:12px;"></ul>
+    </section>
+
+  </main>
+
+  <!-- مودال عرض المشروع -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" title="إغلاق">×</button>
+      <img id="modalImg" src="" alt="">
+      <h4 id="modalTitle"></h4>
+      <p id="modalDesc"></p>
+      <p class="muted"><i class="fa fa-calendar"></i> <span id="modalDate"></span> — <i class="fa fa-map-marker-alt"></i> <span id="modalPlace"></span> — <i class="fa fa-tag"></i> <span id="modalSector"></span></p>
+      <div style="margin-top:8px;"><button id="zoomMap" class="btn">عرض على الخريطة</button></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container"><p>© <span id="year"></span>بلد التعمير - محافظة الجيزة</p></div>
+  </footer>
+
+  <!-- Leaflet JS ثم سكربت الموقع -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
